@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detalles del Producto - Pear & Bull</title>
+    <link rel='stylesheet' href='styles.css'>
+    <style>
+        /* --- ESTILOS ESPECÍFICOS PARA LA PÁGINA DE PRODUCTO --- */
+        .product-detail-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+            display: flex; /* Para organizar las dos columnas (detalles y pago) */
+            gap: 40px;
+        }
+
+        .back-link {
+            display: block;
+            margin-bottom: 20px;
+            color: #555;
+            text-decoration: none;
+        }
+
+        .back-link::before {
+            content: "❮ "; /* Flecha hacia atrás */
+        }
+
+        .product-info-column {
+            flex: 1; /* Ocupa el espacio disponible */
+            padding-right: 20px;
+            border-right: 1px solid #eee; /* Separador visual */
+        }
+
+        .payment-details-column {
+            flex: 1; /* Ocupa el espacio disponible */
+            padding-left: 20px;
+        }
+
+        .product-detail-header {
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+        
+        .product-message {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .product-card {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .product-card .image-placeholder {
+            width: 80px;
+            height: 80px;
+            background: #e0e0e0; /* Placeholder gris */
+            flex-shrink: 0;
+        }
+
+        .product-card .info {
+            flex-grow: 1;
+        }
+
+        .product-card .info h4 {
+            margin: 0 0 5px 0;
+            font-size: 16px;
+        }
+        .product-card .info p {
+            margin: 0;
+            font-size: 12px;
+            color: #777;
+        }
+        
+        .product-card .price {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .shipping-method, .payment-method {
+            margin-bottom: 20px;
+        }
+        
+        .shipping-method label, .payment-method label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .shipping-method select, .payment-method select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: white;
+        }
+
+        .payment-details-column h3 {
+            font-size: 24px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .payment-details-column p.description {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .payment-details-form label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .payment-details-form input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            border-radius: 4px;
+        }
+
+        .product-total-summary {
+            text-align: right;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #333;
+        }
+
+        .product-total-summary .total-amount {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .finish-payment-buttons {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .finish-payment-btn {
+            padding: 12px 25px;
+            background: #333; 
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Pear & Bull</h1>
+    </header>
+
+    <div class="menu-container">
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">☰</label>
+
+        <div class="dropdown-menu">
+            <a href="index.html">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="verano.html">Verano</a>
+            <a href="invierno.html">Invierno</a>
+            <a href="deporte.html">Deporte</a>
+            <a href="sombreros.html">Sombreros</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="carrito.html">Carrito</a>
+        </div>
+    </div>
+
+    <main class="product-detail-container">
+        <div class="product-info-column">
+            <a href="carrito.html" class="back-link">Volver</a>
+            <h2 class="product-detail-header">Resumen de Artículos</h2>
+            <p class="product-message">Esta es una vista previa de tu pedido online - aquí puedes añadir y editar tu pedido y seleccionar tus preferencias de entrega.</p>
+
+            <div class="product-card">
+                <div class="image-placeholder"></div>
+                <div class="info">
+                    <h4>Conjunto deportivo</h4>
+                    <p>Talla: L, Cantidad: 1</p>
+                </div>
+                <span class="price">39.99 €</span>
+            </div>
+
+            <div class="shipping-method">
+                <label for="shipping">Métodos de Envío Disponibles</label>
+                <select id="shipping" name="shipping">
+                    <option value="standard">Oficina de Correos - Gratuito</option>
+                    <option value="express">Envío Urgente - 5 €</option>
+                </select>
+            </div>
+
+            <div class="payment-method">
+                <label for="payment">Método de Pago</label>
+                <select id="payment" name="payment">
+                    <option value="card">Tarjeta de Crédito</option>
+                    <option value="paypal">PayPal</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="payment-details-column">
+            <h3>Detalles de Pago</h3>
+            <p class="description">Rellena tus detalles de pago para completar el pedido.</p>
+            
+            <form class="payment-details-form">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="full-name">Nombre Completo</label>
+                <input type="text" id="full-name" name="full-name" required>
+
+                <label for="address">Dirección</label>
+                <input type="text" id="address" name="address" required>
+
+                <label for="city">Ciudad</label>
+                <input type="text" id="city" name="city" required>
+
+                <label for="zip-code">Código Postal</label>
+                <input type="text" id="zip-code" name="zip-code" required>
+            </form>
+
+            <div class="product-total-summary">
+                <div class="total-amount">Total: XX.XX €</div>
+                
+                <div class="finish-payment-buttons">
+                    <a href="#" class="continue-link">Finalizar pago</a>
+                    <button type="button" class="finish-payment-btn">Pagar</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>Pear & Bull © 2025</p>
+    </footer>
+</body>
+</html>
